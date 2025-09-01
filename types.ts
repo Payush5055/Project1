@@ -23,7 +23,8 @@ export interface Service {
   id: string;
   title: string;
   description: string;
-  icon: React.ReactNode;
+  // FIX: Changed React.ReactElement to React.ReactElement<any> to allow passing props like className in React.cloneElement.
+  icon: React.ReactElement<any>;
   path: string;
 }
 

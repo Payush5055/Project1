@@ -6,11 +6,11 @@ import ProductCard from '../components/ProductCard';
 
 const ProductsPage: React.FC = () => {
     return (
-        <div>
-            <div className="bg-slate-100 py-16">
+        <div className="bg-transparent">
+            <div className="bg-slate-900/50 py-16">
                 <PageWrapper className="py-0 text-center">
-                    <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Our Products</h1>
-                    <p className="mt-6 text-xl text-slate-600 max-w-3xl mx-auto">
+                    <h1 className="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl">Our Products</h1>
+                    <p className="mt-6 text-xl text-slate-300 max-w-3xl mx-auto">
                         Explore our wide range of transformers, engineered for superior performance and reliability across all applications.
                     </p>
                 </PageWrapper>

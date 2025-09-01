@@ -3,19 +3,19 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const SocialIcon: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-blue-600 transition-colors duration-300">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-blue-400 transition-colors duration-300">
         {children}
     </a>
 );
 
 const Footer: React.FC = () => {
     return (
-        <footer className="bg-slate-800 text-white">
+        <footer className="bg-slate-900 text-white border-t border-slate-700">
             <div className="max-w-screen-xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
                     <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-8 lg:mb-0">
                         <Link to="/" className="flex items-center space-x-3">
-                            <img src="/brand/saimangalam-mark.svg" alt="SaiMangalam Mark" className="h-10 w-10" />
+                            <img src="/brand/Logo.jpg" alt="SaiMangalam Mark" className="h-10 w-10" />
                             <span className="text-xl font-bold text-white leading-tight">SaiMangalam Electrical &amp; Engineerings</span>
                         </Link>
                         <p className="mt-4 text-slate-400">Powering reliable distribution for utilities, industry, and renewables.</p>
@@ -70,9 +70,9 @@ const Footer: React.FC = () => {
                     <div className="col-span-2 md:col-span-1">
                         <h3 className="text-sm font-semibold text-slate-300 tracking-wider uppercase">Certifications</h3>
                         <div className="mt-4 flex space-x-4">
-                            <div className="bg-white p-2 rounded text-slate-700 font-bold">ISO 9001</div>
-                             <div className="bg-white p-2 rounded text-slate-700 font-bold">CE</div>
-                             <div className="bg-white p-2 rounded text-slate-700 font-bold">IEEE</div>
+                            <div className="bg-slate-700 p-2 rounded text-slate-200 font-bold border border-slate-600">ISO 9001</div>
+                             <div className="bg-slate-700 p-2 rounded text-slate-200 font-bold border border-slate-600">CE</div>
+                             <div className="bg-slate-700 p-2 rounded text-slate-200 font-bold border border-slate-600">IEEE</div>
                         </div>
                     </div>
                 </div>

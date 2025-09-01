@@ -2,6 +2,11 @@ import { Product, Industry, Service, Resource, JobOpening, CoreService, ServiceP
 import { PowerIcon, CogIcon, WrenchScrewdriverIcon, DocumentCheckIcon, CpuChipIcon, BoltIcon, ShieldCheckIcon, BeakerIcon, ArrowPathIcon, BuildingLibraryIcon, UsersIcon, MapIcon, BuildingOffice2Icon, SunIcon, GlobeAltIcon, RocketLaunchIcon, ShieldExclamationIcon } from '@heroicons/react/24/outline';
 import React from 'react';
 import { seedImages } from './seed-images';
+import {
+  ClockIcon,         // For 'History' (represents time/heritage)
+  CheckBadgeIcon,    // For 'Certifications' (represents verification/achievement)          // For 'Facilities' (represents locations/infrastructure; already in your original)
+  ArrowRightIcon     // For the action (indicates "Know more →")
+} from '@heroicons/react/24/outline';  // Use 'outline' for line-style icons; swap to '/solid' if preferred
 
 export const headerNavLinks = [
   { name: 'Home', path: '/' },
@@ -13,8 +18,8 @@ export const headerNavLinks = [
 
 export const aboutUsMenuData = {
   links: [
-    { name: 'Company', path: '/about', icon: BuildingLibraryIcon },
-    { name: 'Leadership', path: '/about', icon: UsersIcon },
+    { name: 'History', path: '/about', icon: ClockIcon },
+    { name: 'Certifications', path: '/about', icon: CheckBadgeIcon },
     { name: 'Facilities', path: '/about', icon: MapIcon },
   ],
   action: { name: 'Know more →', path: '/about' }
@@ -22,10 +27,10 @@ export const aboutUsMenuData = {
 
 export const productsMenuData = {
   links: [
-    { name: 'Distribution Transformers', description: '11–33 kV, ONAN/ONAF, BIS/IEC compliant', path: '/products/distribution-transformers' },
-    { name: 'Power Transformers', description: '66–220 kV, ONAN/ONAF/ODAF, OLTC options', path: '/products/power-transformers' },
-    { name: 'Dry-Type Transformers', description: 'VPI/Cast-Resin, low maintenance, indoor use', path: '/products/dry-type-transformers' },
-    { name: 'Special Purpose', description: 'furnace, rectifier, earthing, isolation', path: '/products/special-purpose-transformers' },
+    { name: 'Distribution Transformers', description: '11–200 kV, ONAN/ONAF, BIS/IEC compliant', path: '/products/distribution-transformers' },
+    { name: 'Solar Panels', description: 'Up to 5 MVA, ONAN/ONAF/ODAF, OLTC options', path: '/products/power-transformers' },
+    // { name: 'Dry-Type Transformers', description: 'VPI/Cast-Resin, low maintenance, indoor use', path: '/products/dry-type-transformers' },
+    // { name: 'Special Purpose', description: 'furnace, rectifier, earthing, isolation', path: '/products/special-purpose-transformers' },
   ],
   action: { name: 'View All Products →', path: '/products' }
 };
@@ -35,7 +40,7 @@ export const industriesMenuData = {
     { name: 'Utilities & Power Grid', path: '/industries', icon: GlobeAltIcon },
     { name: 'Renewable Energy', path: '/industries', icon: SunIcon },
     { name: 'Industrial & Manufacturing', path: '/industries', icon: BuildingOffice2Icon },
-    { name: 'Defense & Aerospace', path: '/industries', icon: ShieldExclamationIcon },
+    { name: 'Infrastructure & Commercial', path: '/industries', icon: ShieldExclamationIcon },
   ],
   action: { name: 'Explore Industries →', path: '/industries' }
 };
@@ -68,52 +73,52 @@ export const products: Product[] = [
         }
     },
     {
-        id: 'power-transformers',
-        name: 'Power Transformers',
-        category: 'Oil-Immersed',
-        shortDescription: 'High-voltage solutions for transmission and substation applications.',
-        imageUrl: '/assets/seed/power-transformer-substation.jpg',
-        applications: ['Transmission', 'Substations', 'Large Industrial', 'Power Generation'],
-        features: ['Designed for high-reliability grid applications', 'On-Load Tap Changer (OLTC) options', 'Advanced cooling systems (OFAF/ODAF)', 'Low sound level'],
-        specifications: {
-            'Capacity': 'Up to 500 MVA',
-            'Voltage Class': 'Up to 400 kV',
-            'Cooling': 'ONAN/ONAF/OFAF/ODAF',
-            'Standards': 'IEC 60076, ANSI/IEEE',
-            'Phases': 'Single / Three',
-        }
-    },
-     {
-        id: 'dry-type-transformers',
-        name: 'Dry-Type Transformers',
-        category: 'Dry-Type',
-        shortDescription: 'Safe, low-maintenance transformers for indoor and sensitive environments.',
-        imageUrl: seedImages.productDryType,
-        applications: ['Hospitals', 'Data Centers', 'Airports', 'High-rise Buildings', 'Marine'],
-        features: ['Vacuum Pressure Impregnated (VPI) or Cast Resin', 'High fire safety (F1 class)', 'Low noise and maintenance-free', 'Environmentally friendly'],
-        specifications: {
-            'Capacity': 'Up to 20 MVA',
-            'Voltage Class': 'Up to 36 kV',
-            'Cooling': 'AN/AF',
-            'Insulation Class': 'Class F / H',
-            'Enclosure': 'IP21 to IP44',
-        }
-    },
-     {
-        id: 'special-purpose-transformers',
-        name: 'Special Purpose Transformers',
-        category: 'Specialty',
-        shortDescription: 'Custom-engineered transformers for unique industrial applications.',
-        imageUrl: seedImages.productSpecial,
-        applications: ['Steel Furnaces', 'Rectifier Units', 'Railways', 'Testing Labs', 'Earthing'],
-        features: ['Designed for specific load cycles and harmonics', 'High mechanical strength for demanding conditions', 'Variety of configurations (e.g., furnace, rectifier, earthing)', 'Precision engineering for specific requirements'],
-        specifications: {
-            'Type': 'Furnace, Rectifier, Earthing, Isolation, etc.',
-            'Capacity': 'As per customer requirement',
-            'Voltage Class': 'As per customer requirement',
-            'Standards': 'IEC, IS, and application-specific standards',
-        }
+    id: 'Solar-Panel',
+    name: 'Solar Panels',
+    category: 'Renewable Energy',
+    shortDescription: 'Professional installation of rooftop and ground-mount solar panels, including grid tie-in, inverters, and electrical wiring for efficient renewable energy integration.',
+    imageUrl: seedImages.solarPanel,
+    applications: ['Residential Rooftops', 'Commercial Buildings', 'Ground-Mount Farms', 'Grid-Tied Systems'],
+    features: ['High-efficiency PV modules with anti-reflective coating', 'DC-to-AC inverter integration', 'Weather-resistant mounting and wiring', 'Monitoring for performance optimization'],
+    specifications: {
+        'Capacity': 'Up to 500 kWp per installation',
+        'Voltage Class': 'Up to 1000 V DC',
+        'Cooling': 'Passive / Active (fan-assisted)',
+        'Standards': 'IEC 61215, UL 1741, IEEE 1547',
+        'Phases': 'Single / Three'
     }
+},
+    //  {
+    //     id: 'dry-type-transformers',
+    //     name: 'Dry-Type Transformers',
+    //     category: 'Dry-Type',
+    //     shortDescription: 'Safe, low-maintenance transformers for indoor and sensitive environments.',
+    //     imageUrl: seedImages.productDryType,
+    //     applications: ['Hospitals', 'Data Centers', 'Airports', 'High-rise Buildings', 'Marine'],
+    //     features: ['Vacuum Pressure Impregnated (VPI) or Cast Resin', 'High fire safety (F1 class)', 'Low noise and maintenance-free', 'Environmentally friendly'],
+    //     specifications: {
+    //         'Capacity': 'Up to 20 MVA',
+    //         'Voltage Class': 'Up to 36 kV',
+    //         'Cooling': 'AN/AF',
+    //         'Insulation Class': 'Class F / H',
+    //         'Enclosure': 'IP21 to IP44',
+    //     }
+    // },
+    //  {
+    //     id: 'special-purpose-transformers',
+    //     name: 'Special Purpose Transformers',
+    //     category: 'Specialty',
+    //     shortDescription: 'Custom-engineered transformers for unique industrial applications.',
+    //     imageUrl: seedImages.productSpecial,
+    //     applications: ['Steel Furnaces', 'Rectifier Units', 'Railways', 'Testing Labs', 'Earthing'],
+    //     features: ['Designed for specific load cycles and harmonics', 'High mechanical strength for demanding conditions', 'Variety of configurations (e.g., furnace, rectifier, earthing)', 'Precision engineering for specific requirements'],
+    //     specifications: {
+    //         'Type': 'Furnace, Rectifier, Earthing, Isolation, etc.',
+    //         'Capacity': 'As per customer requirement',
+    //         'Voltage Class': 'As per customer requirement',
+    //         'Standards': 'IEC, IS, and application-specific standards',
+    //     }
+    // }
 ];
 
 export const coreServices: CoreService[] = [
